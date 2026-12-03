@@ -1,42 +1,53 @@
-# technical-due-diligence
+# trysac-technical-due-diligence
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/Trysac/sk059-technical-due-diligence/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/sk059-technical-due-diligence/actions/workflows/ci.yml)
-
-Run an offline technical due diligence on a local repo: debt hotspots, dependency and test health, bus factor from git history, and a continuity cost range with stated assumptions
-
-## Problem
-
-Describe in two or three sentences the concrete problem this utility solves, who hits it, and what
-they do today without it. Replace this paragraph when the first real feature lands.
+Offline technical due diligence for a local git repository: debt hotspots, test and dependency
+health, bus factor from git history and a continuity cost range with stated assumptions.
+No network, no environment reads, and the analysed code is never executed. Findings about
+secrets report file paths only, never values.
 
 ## Install
 
 ```sh
-cargo add trysac-technical-due-diligence --git https://github.com/Trysac/sk059-technical-due-diligence
+cargo install --path .
 ```
 
-Requires Rust 1.88 or newer. No dependencies outside the standard library.
+The crate builds two binaries with the same behavior: `dd` and `technical-due-diligence`.
+It needs `git` on the path. The agent skill in `skill/technical-due-diligence/` works without
+building the CLI.
 
 ## Usage
 
-```rust
-use technical_due_diligence::{Error, normalize};
-
-// normalize trims surrounding whitespace and lower-cases the text.
-assert_eq!(normalize("  Hello World ").as_deref(), Ok("hello world"));
-
-// Blank input is rejected explicitly instead of returning an empty string.
-assert_eq!(technical_due_diligence::normalize("   "), Err(Error::Blank));
+```sh
+dd scan <repo> [--assumptions file] [--format json|md]
+dd busfactor <repo> [--format json|md]
+dd rules [--format json|md]
 ```
 
-## Documentation
+Example run and its output:
 
-- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
-- [Testing](docs/TESTING.md) and [security](docs/SECURITY.md)
-- [Project record](docs/PROJECT.md) and [stack](docs/STACK.md)
-- [Changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md)
+```sh
+dd busfactor ./acquired-repo --format md
+```
 
-## License
+```text
+# Bus factor
 
-[MIT](LICENSE) (c) 2026 Miguel Gomez
+- Bus factor: 1
+- Commits: 42
+- Authors: 1
+- Top author share: 100%
+```
+
+`scan` prints `metrics`, `risks`, `cost_range` and a `verdict`. The cost is a range with its
+assumptions; override them with a flat `key: number` file (see `docs/usage.md`). Rules are
+in `docs/rules.md`.
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| 0 | No high-severity risks (lower severities may still be listed) |
+| 1 | At least one high-severity risk |
+| 2 | Usage error, not a git repository, unreadable input or invalid assumptions |
+
+Output is byte-identical across runs on the same input.

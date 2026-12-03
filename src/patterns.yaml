@@ -1,0 +1,27 @@
+# data only, never executed
+# Secret detection patterns. Findings report the file path, never the matched value.
+file_names:
+  - ".env"
+  - "id_rsa"
+  - "id_dsa"
+  - "id_ecdsa"
+  - "id_ed25519"
+  - "credentials"
+suffixes:
+  - ".pem"
+  - ".key"
+  - ".p12"
+  - ".pfx"
+  - ".jks"
+contains:
+  - "BEGIN RSA PRIVATE"
+  - "BEGIN OPENSSH PRIVATE"
+  - "BEGIN EC PRIVATE"
+  - "BEGIN PRIVATE"
+# tokens: prefix and the minimum total length of the token
+tokens:
+  - "AKIA 20"
+  - "ghp_ 40"
+  - "xoxb- 24"
+  - "sk_live_ 24"
+  - "AIza 39"

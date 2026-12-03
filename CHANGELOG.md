@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add the `dd` / `technical-due-diligence` CLI with rules SK059-R01 to R07, bus factor, a cost range with assumptions, JSON and Markdown output, the Lite skill and docs.
 - Initial project structure from the factory utility template.
