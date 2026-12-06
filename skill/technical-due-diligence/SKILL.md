@@ -1,6 +1,8 @@
 ---
 name: technical-due-diligence
 description: "Run an offline technical due diligence on a local repo: debt hotspots, dependency and test health, bus factor from git history, and a continuity cost range with stated assumptions. Use when inheriting or acquiring a codebase and its technical risk must be assessed."
+metadata:
+  version: "1.0.0"
 ---
 
 # Technical due diligence (Lite)
@@ -15,6 +17,14 @@ description: "Run an offline technical due diligence on a local repo: debt hotsp
 
 Use it only on code you own or are entitled to review. It is not a legal, IP or valuation review
 and not an in-depth security audit.
+
+## When NOT to use
+
+- Repos without git history: bus factor and churn come from the log, so those figures will be missing.
+- Known CVEs in dependencies: run a vulnerability scanner; this review is offline.
+- Choosing between building and buying a replacement: use build-vs-buy-decision.
+- A valuation or legal opinion: the cost range rests on stated assumptions and is an engineering estimate.
+- Planning the incremental rewrite once risks are known: use strangler-refactor-plan.
 
 ## Agent flow
 
