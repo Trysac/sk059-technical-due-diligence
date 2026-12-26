@@ -15,6 +15,18 @@ The crate builds two binaries with the same behavior: `dd` and `technical-due-di
 It needs `git` on the path. The agent skill in `skill/technical-due-diligence/` works without
 building the CLI.
 
+## Use it in an agent
+
+The skill is the folder `skill/technical-due-diligence/`. Copy it to where your agent looks for skills; for Claude Code:
+
+```sh
+git clone --depth 1 https://github.com/Trysac/sk059-technical-due-diligence.git
+mkdir -p ~/.claude/skills
+cp -r sk059-technical-due-diligence/skill/technical-due-diligence ~/.claude/skills/
+```
+
+Start a new session and ask for the task ("Do a technical due diligence of this repo.") or call it by name: `/technical-due-diligence`.
+
 ## Usage
 
 ```sh
