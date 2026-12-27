@@ -6,7 +6,7 @@
 
 - **Supply chain**: a compromised dependency or CI action. Mitigation: standard library only,
   `Cargo.lock` with crates.io checksums and `--locked` builds, `cargo-audit` (RustSec) and
-  OSV-Scanner in the gates, Dependabot weekly updates, actions pinned by commit SHA, minimal
+  OSV-Scanner in the gates, actions pinned by commit SHA, minimal
   workflow permissions.
 - **Leaked secrets**: tokens committed by mistake. Mitigation: `gitleaks` runs in the local gates
   and in CI; `.env` files are git-ignored.
